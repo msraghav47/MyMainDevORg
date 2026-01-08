@@ -1,0 +1,18 @@
+<template>
+  <div class="slds-form-element">
+    <label class="slds-form-element__label" for="text-input-id-46">
+      <abbr class="slds-required" title="required">* </abbr>First Name</label>
+    <div class="slds-form-element__control">
+      <input type="text" placeholder="Enter First Name" required="" class="slds-input" onchange={getFName} />
+    </div>
+  </div>
+  <div class="slds-form-element">
+    <label class="slds-form-element__label" for="text-input-id-46">
+      <abbr class="slds-required" title="required">* </abbr>Last Name</label>
+    <div class="slds-form-element__control">
+      <input type="text" placeholder="Enter Last Name" required="" class="slds-input" onchange={getLName} />
+    </div>
+  </div>
+  <br>
+  <h1>Full Name : {showFName}</h1>
+</template>

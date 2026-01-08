@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Google Drive Files">
+        <template if:true={files}>
+            <ul>
+                <template for:each={files} for:item="file">
+                    <li key={file.Id}>
+                        <a href={file.DisplayUrl} target="_blank">{file.Name__c}</a>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template if:true={error}>
+            <p>Error fetching files: {error}</p>
+        </template>
+    </lightning-card>
+</template>

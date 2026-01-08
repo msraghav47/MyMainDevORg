@@ -1,0 +1,14 @@
+.app
+{
+    padding: 15px;
+    text-align: center;
+}
+
+th{
+    text-align: center;
+    font-size: larger;
+    font-weight: 500;
+}
+td{
+    text-align: center;
+}

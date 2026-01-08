@@ -1,0 +1,12 @@
+<template>
+    <div class="d1">
+        <h1>Create Contact</h1>
+        <lightning-input type="text" value={FName} name="FName" label="First Name" onchange={handleChange}></lightning-input>
+        <lightning-input type="text" value={LName} name="LName" label="Last Name" onchange={handleChange} required></lightning-input>
+        <lightning-input type="email" value={Eml} name="Eml" label="Email" onchange={handleChange}></lightning-input>
+        <lightning-input type="tel" value={Phone} name="Phone" label="Phone" onchange={handleChange}></lightning-input>
+        <br>
+        <lightning-button label="Save" title="Save action" icon-name="utility:save" class="slds-m-left_x-small" onclick={handleSave}></lightning-button>
+        <lightning-button label="Cancel" title="Reset action" class="slds-m-left_x-small" onclick={handleCancel}></lightning-button>
+    </div>
+</template>

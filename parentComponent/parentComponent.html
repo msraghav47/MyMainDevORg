@@ -1,0 +1,7 @@
+<template>
+    <lightning-card title="Parent Component" icon-name="standard:account">
+        <p class="slds-text-align_center">Count : {value}</p>
+    </lightning-card>    
+
+    <c-child-component onsubtract={handleSub} onadd={handleAdd} onmultiply={handleMultiply}></c-child-component>
+</template>

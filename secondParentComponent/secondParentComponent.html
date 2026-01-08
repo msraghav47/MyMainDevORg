@@ -1,0 +1,7 @@
+<template>
+    <lightning-card title="Parent Component" icon-name="standard:account">
+        <lightning-input class="slds-p-horizontal_small" label="Enter Any Number" type="number" onchange={handleChange}></lightning-input>
+        <lightning-button class="slds-p-horizontal_medium" label="Add This Number" onclick={handleAdd} icon-name="utility:add"></lightning-button>
+    </lightning-card>
+    <c-second-child-component update-value={addValue}></c-second-child-component>
+</template>

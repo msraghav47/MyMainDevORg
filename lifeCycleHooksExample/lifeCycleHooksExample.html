@@ -1,0 +1,14 @@
+<template>
+    <div class="d1">
+        <template if:true={isLoading}>
+            <div class="exampleHolder">
+                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:if={isData}>
+        <lightning-combobox name="accName" label="Select Account" 
+         value={accId} placeholder="Choose an Account to get Full Information" 
+         options={accList} onchange={handleChange}></lightning-combobox>
+        </template>
+    </div>
+</template>

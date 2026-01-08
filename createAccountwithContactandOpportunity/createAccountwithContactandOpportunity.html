@@ -1,0 +1,54 @@
+<template>
+    <div class="d1">
+        <p> <lightning-icon icon-name="action:delete" alternative-text="Delete" title="Delete"></lightning-icon>  Account with related Contact and Opportunity</p>
+        <div class="a">
+            <h1> <lightning-icon 
+                icon-name="standard:account" 
+                alternative-text="Account" 
+                title="New Account"
+                variant="inverse"
+              ></lightning-icon>  New Account</h1>
+            <div class="a1">
+                <span><lightning-input type="text" value={accName} name="accName" label="Account Name" onchange={handleChange} required></lightning-input></span>
+                <span><lightning-input type="tel" value={accPhone} name="accPhone" label="Phone" onchange={handleChange}></lightning-input></span>
+                <span><lightning-input type="text" value={accDesc} name="accDesc" label="Description" onchange={handleChange}></lightning-input></span>
+            </div>
+        </div>
+        <div class="c">
+            <h1> <lightning-icon 
+                icon-name="standard:contact" 
+                alternative-text="Account" 
+                title="New Account"
+                variant="inverse"
+              ></lightning-icon>  New Contact</h1>
+            <div class="c1">
+                <span><lightning-input type="text" value={FName} name="FName" label="First Name" onchange={handleChange}></lightning-input></span>
+                <span><lightning-input type="text" value={LName} name="LName" label="Last Name" onchange={handleChange} required></lightning-input></span>
+                <span><lightning-input type="email" value={Eml} name="Eml" label="Email" onchange={handleChange}></lightning-input></span>
+            </div>
+        </div>
+        <div class="p">
+            <h1> <lightning-icon 
+                icon-name="standard:opportunity" 
+                alternative-text="Account" 
+                title="New Account"
+                variant="inverse"
+              ></lightning-icon>  New Opportunity</h1>
+            <div class="p1">
+                <span><lightning-input type="text" value={oppName} name="oppName" label="Opportunity Name" onchange={handleChange} required></lightning-input></span>
+                <span><lightning-combobox
+                    name="oppStage"
+                    label="Stage"
+                    value={oppStage}
+                    placeholder="--None--"
+                    options={stageValue}
+                    onchange={handleChange} ></lightning-combobox></span>
+                <span><lightning-input type="date" value={cdate} name="cdate" label="Close Date" onchange={handleChange} required></lightning-input></span>
+            </div>
+        </div>
+        <div class="b1">
+            <lightning-button label="Save" variant="brand" title="Save action" icon-name="utility:save" class="slds-m-left_x-small" onclick={handleSave}></lightning-button>
+            <lightning-button label="Cancel" variant="brand" title="Reset action" class="slds-m-left_x-small" onclick={handleCancel}></lightning-button>
+        </div>
+    </div>
+</template>

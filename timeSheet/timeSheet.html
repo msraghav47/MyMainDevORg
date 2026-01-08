@@ -1,0 +1,169 @@
+<template>
+    <div class="appContainer">
+        <template if:true={isShowModal}>
+            <section role="dialog" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header modalContainer">
+                        <h1 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Enter Task Detail</h1>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium modalContainer" id="modal-content-id-1">
+                        <div class="taskdetail">
+                            <div class="img">
+                            </div>
+                            <div class="addTask">
+                                <div class="input-row">
+                                    <label class="taskcustom-label" for="email">Select Category</label>
+                                    <lightning-combobox id="category" options={categoryOptions} onchange={handleCategory}></lightning-combobox>
+                                </div>
+                                <div class="input-row">
+                                    <label class="taskcustom-label" for="task">Enter Task</label>
+                                    <lightning-input id="task" class="custom-input" type="text" onchange={handleTaskName}></lightning-input>
+                                </div>
+                                <div class="input-row">
+                                    <label class="taskcustom-label" for="time">Enter Time (HH:MM) </label>
+                                    <lightning-input id="time" class="custom-input" type="text" placeholder="HH:MM" onchange={handleTaskTime}></lightning-input>
+                                </div>
+                                <div class="input-row">
+                                    <label class="taskcustom-label" for="desc">Description</label>
+                                    <lightning-input id="desc" class="custom-input" type="text" onchange={handleTaskDescription}></lightning-input>
+                                </div>
+
+                                <div class="button-row">
+                                    <lightning-button icon-name="utility:add" label="Add" class="slds-p-horizontal_medium" onclick={handleAddTask}></lightning-button>
+                                    <lightning-button icon-name="action:refresh" label="Reset" class="slds-p-horizontal_medium" onclick={handleCancel}></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer modalContainer">
+                        <lightning-button icon-name="action:close" label="Cancel" onclick={hideModalBox}></lightning-button>
+                    </footer>
+               </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:true={isloginContainer}>
+            <div class="app">
+                <lightning-card title="Login to Astrea" icon-name="utility:lock">
+                    <div class="img">
+                        <img class="logo" src={astreaLogo} />
+                    </div>
+                    <div class="login">
+                        <label class="custom-label" for="email">Company Email</label>
+                        <lightning-input id="email" class="custom-input1" type="email" onchange={handleEmail}></lightning-input>
+
+                        <label class="custom-label" for="password">Password</label>
+                        <lightning-input id="password" class="custom-input" type="password" onchange={handlePassword}></lightning-input>
+                        <button class="loginbtn" onclick={handleLogin}><img src={login} /></button>
+                    </div>
+                </lightning-card>
+            </div>
+        </template>
+        <template if:true={isDashboardContainer}>
+            <div class="dashboardContainer">
+                <div class="navbar">
+                    <div class="leftnav">
+                        <h1>Welcome {dev.Name}</h1>
+                    </div>
+                    <div class="imgcon">
+                        <img class="logocon" src={astreaLogo} />
+                    </div>
+                    <div class="rightnav">
+                        <template if:true={isShowButton}>
+                            <lightning-button class="status" onclick={handlePunch} label={status}></lightning-button>
+                        </template>
+                        <lightning-button variant={homeVariant} icon-name="standard:home" class="slds-p-horizontal_medium" onclick={handleHome} label="Home"></lightning-button>
+                        <lightning-button variant={statusVariant} class="slds-p-horizontal_medium" onclick={handleStatusDetail} label="PunchIn PunchOut Status" title="Brand action" ></lightning-button>
+                        <lightning-button variant={profileVariant} class="slds-p-horizontal_medium" icon-name="utility:profile_alt" onclick={handleProfile} label="Profile"></lightning-button>
+                        <lightning-button class="slds-p-horizontal_medium" icon-name="utility:logout" label="Log Out" onclick={handleLogout}></lightning-button>
+                    </div>
+                </div>
+                <div class="contentContainer">
+                    <template if:true={isShowSheet}>
+                        <div class="sheet">
+                            <div class="Btn">
+                                <button class="addBtn" onclick={handleaddBtn}><img src={plusIcon} /></button>
+                            </div>
+                            <div class="detail">
+                                <h1>{day.Name} Task's Report</h1>
+                                <hr class="divider" />
+                                <div class="tasks">
+                                    <template if:true={isEmpty}>
+                                        <h1>No Task Added Today !</h1>
+                                    </template>
+                                    <template if:false={isEmpty}>
+                                        <table>
+                                            <tr>
+                                                <th>Categoty</th>
+                                                <th>Task</th>
+                                                <th>Time</th>
+                                                <th>Description</th>
+                                            </tr>
+                                            <template for:each={detailList} for:item="t">
+                                                <tr key={t.Id}>
+                                                    <td>{t.Select_Category__c}</td>
+                                                    <td>{t.Name}</td>
+                                                    <td>{t.Enter_Time_HH_MM__c}</td>
+                                                    <td>{t.Description__c}</td>
+                                                </tr>
+                                            </template>
+                                        </table>
+                                        <h1>Total : {totalTime}</h1>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={isProfile}>
+                        <div class="profileContainer">
+
+                            <div class="inputGroup">
+                                <label class="custom-label" for="dname">Name</label>
+                                <lightning-input read-only="true" id="dname" class="custom-input1" type="text" value={dev.Name}></lightning-input>
+                            </div>
+                            <div class="inputGroup">
+                                <label class="custom-label" for="demail">User Email</label>
+                                <lightning-input read-only="true" id="demail" class="custom-input1" type="email" value={dev.User_Email__c}></lightning-input>
+                            </div>
+                            <div class="inputGroup">
+                                <label class="custom-label" for="dstatus">Status</label>
+                                <lightning-input read-only="true" id="dstatus" class="custom-input1" type="text" value={dev.Status__c}></lightning-input>
+                            </div>
+                            <div class="inputGroup">
+                                <label class="custom-label" for="dphone">Phone</label>
+                                <lightning-input read-only="true" id="dphone" class="custom-input1" type="tel" value={dev.Phone__c}></lightning-input>
+                            </div>
+                            <div class="inputGroup">
+                                <label class="custom-label" for="dcity">City</label>
+                                <lightning-input read-only="true" id="dcity" class="custom-input1" type="text" value={dev.Address__City__s}></lightning-input>
+                            </div>
+                            <div class="inputGroup">
+                                <label class="custom-label" for="dpostalcode">Postal Code</label>
+                                <lightning-input read-only="true" id="dpostalcode" class="custom-input1" type="text" value={dev.Address__PostalCode__s}></lightning-input>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={isShowStatusDetail}>
+                        <div class="punchStatus">
+                            <h1>Punch In Punch Out Status Detail</h1>
+                            <table border="2px">
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Punch In</th>
+                                    <th>Punch Out</th>
+                                </tr>
+                                <template for:each={StatusDetail} for:item="d">
+                                    <tr key={d.Id}>
+                                        <td>{d.Name}</td>
+                                        <td>{d.Punch_In_Time__c}</td>
+                                        <td>{d.Punch_Out_Time__c}</td>
+                                    </tr>
+                                </template>
+                            </table>
+                        </div>
+                    </template>  
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

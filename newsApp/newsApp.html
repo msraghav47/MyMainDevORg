@@ -1,0 +1,133 @@
+<template>
+    <div class="appContainer" style="border:2px solid black;border-radius:15px;">
+
+        <!-- Filter Section -->
+        <div class="navContainer slds-grid slds-grid_align-spread slds-align-middle slds-p-around_small"
+            style="background-color: #ddd;border-radius:15px;">
+            <div class="leftNav">
+                <h1>NewsApp</h1>
+            </div>
+            <template if:true={isAuthenticated}>
+                <div class="rightNav slds-grid slds-gutters slds-align-middle"
+                    style="margin-right: 15px;padding-bottom:10px;">
+                    <lightning-combobox style="width: 105px;margin-right:20px;" name="filterType"
+                        label="Select Filter Type" placeholder="-- Filter By --" value={filterType}
+                        options={filterTypeOptions} onchange={handleFilterTypeChange}>
+                    </lightning-combobox>
+
+                    <template if:true={isCategory}>
+                        <lightning-combobox name="category" label="Select Category" style="width: 120px;"
+                            placeholder="-- Category --" value={category} options={categoryOptions}
+                            onchange={handleCategoryChange}>
+                        </lightning-combobox>
+                    </template>
+
+                    <template if:true={isSource}>
+                        <lightning-combobox name="newsSources" label="Select Source" style="width: 120px;"
+                            placeholder="-- Source --" value={selectedSource} options={sourceOptions}
+                            onchange={handleSourceChange}>
+                        </lightning-combobox>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <!-- Date Filter -->
+        <template if:true={isSource}>
+            <div class="slds-grid slds-m-around_medium slds-align-middle slds-wrap">
+                <div class="rightFilter slds-grid slds-grid_align-end slds-gutters">
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning-input type="date" label="Published From" value={fromDate}
+                            onchange={handleFromDateChange}>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning-input type="date" label="To" value={toDate} onchange={handleToDateChange}>
+                        </lightning-input>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template if:true={isAuthenticate}>
+            <div class="slds-m-around_medium"
+                style="border: 2px solid #cfcdcd; border-radius: 8px; padding: 8px; text-align:center;">
+                <h1 style="font-size: x-large; font-weight:700; margin-bottom: 15px;">
+                    Authenticate your API key
+                </h1>
+
+                <lightning-input type="text" label="Enter News API Key" value={apiKey} onchange={handleApiKeyChange}
+                    placeholder="Enter your News API Key">
+                </lightning-input>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button variant="brand" label="Authenticate" onclick={handleAuthenticate}>
+                    </lightning-button>
+                </div>
+            </div>
+
+        </template>
+        <!-- News List -->
+        <template if:true={isAuthenticated}>
+            <div class="slds-m-around_medium slds-align_absolute-center">
+                <lightning-button variant="neutral" label="Re-authenticate API Key" onclick={handleReAuthenticate}>
+                </lightning-button>
+            </div>
+            <div class="allNewsContainer slds-grid slds-wrap slds-m-around_medium"
+                style="max-width:65vw;max-height:70vh;overflow:auto;flex-direction: row;">
+                <template if:false={noNews}>
+                    <template for:each={NewsData} for:item="dt">
+                        <div key={dt.id} class="newsRow slds-grid slds-m-around_small"
+                            style="border: 2px solid #cfcdcd; border-radius: 8px; padding: 8px;">
+
+                            <!-- Left Side: Image -->
+                            <template lwc:if={dt.urlToImage}>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <img src={dt.urlToImage} alt="News Image"
+                                        style="width: 100%; height:70%; object-fit: cover; border-radius: 6px;">
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-col slds-size_6-of-12">
+                                    <img src={myimg} alt="News Image"
+                                        style="width: 100%; height:70%; object-fit: cover; border-radius: 6px;">
+                                </div>
+                            </template>
+
+                            <!-- Right Side: Text -->
+                            <div class="slds-col slds-size_6-of-12 slds-p-left_medium slds-grid slds-grid_vertical">
+                                <div>
+                                    <h2 class="slds-text-heading_small slds-m-bottom_x-small" style="font-weight: 700;">
+                                        {dt.title}
+                                    </h2>
+                                    <p class="slds-text-body_regular slds-m-bottom_small">{dt.description}</p>
+                                    <p class="slds-text-body_small slds-m-bottom_small">
+                                        <strong>Published At:</strong> {dt.publishedAt}
+                                    </p>
+                                </div>
+                                <div class="slds-align_absolute-center slds-m-top_small">
+                                    <a href={dt.url} target="_blank" class="slds-button slds-button_brand">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- No News Found -->
+                <template if:true={noNews}>
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="newsNo" style="color: red;font-size:28px; text-align:center;">
+                            <h2>No News Found !</h2>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Pagination Buttons -->
+            <div class="slds-m-around_medium slds-grid slds-grid_align-spread">
+                <lightning-button label="Previous" onclick={handlePrev} disabled={isFirstPage}></lightning-button>
+                <lightning-button label="Next" onclick={handleNext} disabled={isLastPage}></lightning-button>
+            </div>
+        </template>
+    </div>
+
+</template>

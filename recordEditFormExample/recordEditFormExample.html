@@ -1,0 +1,24 @@
+<template>
+    <div class="d1">
+        <h1> <lightning-icon 
+            icon-name="standard:record" 
+            alternative-text="Account" 
+            title="New Account"
+            variant="inverse"
+          ></lightning-icon> Record Edit Section</h1>
+        <lightning-record-edit-form
+        object-api-name="Account"
+        record-id={recordId} onsuccess={handleSuccess}>
+            <lightning-input-field field-name="Name"> </lightning-input-field>
+            <lightning-input-field field-name="Phone"></lightning-input-field>
+            <lightning-input-field field-name="Industry"></lightning-input-field>
+            <lightning-input-field field-name="Rating"></lightning-input-field>
+            <lightning-input-field field-name="Website"></lightning-input-field>
+            <lightning-input-field field-name="AnnualRevenue"></lightning-input-field>
+            <div class="slds-var-m-top_medium">
+                <lightning-button variant="brand" type="submit" label="Update">
+                </lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </div>
+</template>

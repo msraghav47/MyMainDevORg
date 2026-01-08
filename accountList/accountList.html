@@ -1,0 +1,42 @@
+<template>
+    <div class="d1">
+        <lightning-combobox
+            name="accName"
+            label="Select Account"
+            value={accId}
+            placeholder="choose an account"
+            options={items}
+            onchange={handleChange} ></lightning-combobox>
+            <br>
+    
+    <template if:true={isData}>
+        <lightning-button label="View in Data Table" icon-name="utility:save" class="slds-m-left_x-small" onclick={handleDataTable}></lightning-button>
+        <lightning-button label="View in Custom Table" class="slds-m-left_x-small" onclick={handleCustomTable}></lightning-button>
+    </template>
+    <br>
+    <br>
+    <template if:true={isDataTable}>
+        <lightning-datatable
+        key-field="id"
+        data={conList}
+        columns={Columns}></lightning-datatable>
+    </template>
+    <br>
+    <template if:true={isCustomTable}>
+        <table border="2px">
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+            </tr>
+            <template for:each={conList} for:item="con">
+                <tr key={con.Id}>
+                    <td>{con.FirstName}</td>
+                    <td>{con.LastName}</td>
+                    <td>{con.Email}</td>
+                </tr>
+            </template>
+        </table>
+    </template>
+</div>
+</template>

@@ -1,0 +1,11 @@
+.d1 {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: azure;
+    padding: 15px;
+    border: 2px solid black;
+    border-radius: 7px;
+}
+h1 {
+    font-size: x-large;
+    font-weight: 700;
+}

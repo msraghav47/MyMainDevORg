@@ -1,0 +1,12 @@
+<template>
+    <div class="d1">
+        <h1> <lightning-icon 
+            icon-name="standard:record" 
+            alternative-text="Account" 
+            title="New Account"
+            variant="inverse"
+          ></lightning-icon> Record Form</h1>
+        <lightning-record-form record-id={recordId} object-api-name="Account" fields={fields} onsuccess={successHandle}>
+        </lightning-record-form>
+    </div>
+</template>

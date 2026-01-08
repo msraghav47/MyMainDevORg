@@ -1,0 +1,12 @@
+<template>
+    <div class="d1">
+        <h1>Create Account</h1>
+        <lightning-input type="text" value={accName} name="accName" label="Account Name" onchange={handleChange} required></lightning-input>
+        <lightning-input type="tel" value={accPhone} name="accPhone" label="Phone" onchange={handleChange}></lightning-input>
+        <lightning-input type="url" value={accWeb} name="accWeb" label="Website" onchange={handleChange}></lightning-input>
+        <lightning-input type="number" value={accRev} name="accRev" label="Annual Revenue" onchange={handleChange}></lightning-input>
+        <br>
+        <lightning-button label="Save" title="Save action" icon-name="utility:save" class="slds-m-left_x-small" onclick={handleSave}></lightning-button>
+        <lightning-button label="Cancel" title="Reset action" class="slds-m-left_x-small" onclick={handleCancel}></lightning-button>
+    </div>
+</template>

@@ -1,0 +1,38 @@
+<template>
+    <div class="app">
+        <table border="3px">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Industry</th>
+                <th>Phone</th>
+                <th>Contacts</th>
+            </tr>
+
+            <template for:each={accountList} for:item="account">
+                <tr key={account.Id}>
+                    <td>{account.Id}</td>
+                    <td>{account.Name}</td>
+                    <td>{account.Industry}</td>
+                    <td>{account.Phone}</td>
+                    <td>
+                        <template if:true={account.Contacts}>
+                        <table border="1px">
+                            <tr>
+                                <th>Id</th>
+                                <th>LastName</th>
+                            </tr>
+                            <template for:each={account.Contacts} for:item="contact">
+                                <tr key={contact.Id}>
+                                    <td>{contact.Id}</td>
+                                    <td>{contact.LastName}</td>
+                                </tr>
+                            </template>
+                        </table>
+                        </template>
+                    </td>
+                </tr>
+            </template>
+        </table>
+    </div>
+</template>

@@ -1,0 +1,17 @@
+<template>
+  <div class="d1">
+    <h1>First Table with track</h1>
+    <lightning-datatable
+      key-field="id"
+      data={latAcc}
+      columns={Columns}></lightning-datatable><br>
+      <lightning-button label="Update" title="update action" class="slds-m-left_x-small" onclick={updateob}></lightning-button>
+  </div>
+  <div class="d2">
+    <h1>Second table without track</h1>
+    <lightning-datatable
+      key-field="id"
+      data={accList}
+      columns={Columns}></lightning-datatable>
+  </div>
+</template>

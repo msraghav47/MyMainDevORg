@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Message and File Uploader" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            <!-- Message Input -->
+            <lightning-input 
+                type="text" 
+                label="Enter Message" 
+                value={message} 
+                onchange={handleMessageChange}
+                placeholder="Type your message here">
+            </lightning-input>
+            
+            <!-- File Upload -->
+            <lightning-input 
+                type="file" 
+                label="Upload File" 
+                onchange={handleFileChange}>
+            </lightning-input>
+            
+            <!-- Submit Button -->
+            <lightning-button 
+                class="slds-m-top_medium" 
+                label="Submit" 
+                variant="brand" 
+                onclick={handleSubmit}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

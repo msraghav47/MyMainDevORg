@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Search Contacts">
+        <lightning-input type="text" label="First Name" onchange={handleFName}></lightning-input>
+        <lightning-input type="text" label="Last Name" onchange={handleLName}></lightning-input>
+        <lightning-input type="email" label="Email" onchange={handleEml}></lightning-input>
+        <lightning-input type="number" label="No of Records" onchange={handleTn}></lightning-input>
+        <lightning-button label="Search" title="Search action" icon-name="utility:search" class="slds-m-left_x-small" onclick={handleSearch}></lightning-button>
+    </lightning-card>
+    <lightning-datatable
+      key-field="id"
+      data={conList}
+      columns={Columns}
+    ></lightning-datatable>
+</template>

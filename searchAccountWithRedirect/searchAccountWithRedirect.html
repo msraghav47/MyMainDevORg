@@ -1,0 +1,37 @@
+<template>
+    <div class="d1">
+        <div class="inp">
+            <lightning-input type="text" label="Account Name" onchange={handleChange}></lightning-input>
+        </div>
+        <div class="btn">
+            <lightning-button label="Save" variant="brand" title="Search action" icon-name="utility:search" class="slds-m-left_x-small" onclick={handleSearch}></lightning-button>
+        </div>
+        <template lwc:if={isData}>
+            <div class="dlst">
+                <h1>Data Table</h1>
+                <lightning-datatable key-field="Id" columns={columns} data={accList} hide-checkbox-column="true"></lightning-datatable>
+            </div>
+        </template>
+        <template lwc:if={isData}>
+        <div class="lst">
+            <h1>Custom Table</h1>
+            <table border="2px">
+                <tr>
+                    <th>Id</th>
+                    <th>Account Name</th>
+                    <th>Industry</th>
+                    <th>Phone</th>
+                </tr>
+                <template for:each={accList} for:item="acc">
+                    <tr key={acc.Id}>
+                        <td>{acc.Id}</td>
+                        <td><a href={acc.link} target="_blank">{acc.Name}</a></td>
+                        <td>{acc.Industry}</td>
+                        <td>{acc.Phone}</td>
+                    </tr>
+                </template>
+            </table>
+        </div>
+    </template>
+    </div>
+</template>

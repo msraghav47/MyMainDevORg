@@ -1,0 +1,61 @@
+.a1 {
+    display: flex;
+    justify-content: space-between; /* Ensures spacing between the fields */
+    gap: 10px; /* Adjusts spacing between the elements */
+    align-items: center;
+    margin: 10px;
+}
+.a {
+    margin:30px;
+}
+.lightning-input {
+    flex-grow: 1; /* Ensures inputs take equal space */
+}
+.d1 {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 3px solid black;
+    border-radius: 8px;
+    color: red;
+}
+
+span {
+    flex: 1; /* Ensures each input occupies equal width */
+}
+.c1{
+    display: flex;
+    justify-content: space-between; /* Ensures spacing between the fields */
+    gap: 10px; /* Adjusts spacing between the elements */
+    align-items: center;
+    margin: 10px;
+}
+.c {
+    margin: 30px;
+}
+.p1{
+    display: flex;
+    justify-content: space-between; /* Ensures spacing between the fields */
+    gap: 10px; /* Adjusts spacing between the elements */
+    align-items: center;
+    margin: 10px;
+}
+.p {
+    margin: 30px;
+}
+
+h1 {
+    color: rgb(0, 0, 0);
+    font-size:x-large;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 800;
+}
+
+p {
+    margin-left: 50px;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: rgb(0, 0, 0);
+    font-size:x-large;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 800;
+}
